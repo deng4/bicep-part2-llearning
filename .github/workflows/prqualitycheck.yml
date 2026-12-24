@@ -1,5 +1,7 @@
 name: 07-deploy-with-QA-checks
 
+# SARIF is added
+
 on:
   pull_request:
     branches: [ "main" ]
