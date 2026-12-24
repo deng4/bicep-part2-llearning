@@ -1,14 +1,10 @@
 # A basic workflow to help you get started with Actions - new run in DEV
 name: 01-deploy-to-subscription
 
-# Controls when the workflow will run
-# on:
-#   # Triggers the workflow on push or pull request events but only for the "main" branch
-#   pull_request:
-#     branches: [ "main" ]
-
 on:
-  workflow_dispatch:
+  # Triggers the workflow on push or pull request events but only for the "main" branch
+  pull_request:
+    branches: [ "main" ]
 
 # Define environment parameters
 env:

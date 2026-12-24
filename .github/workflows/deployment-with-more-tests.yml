@@ -1,13 +1,10 @@
 # Test changes on config with test settings
 name: 04-deployment-with-more-tests
 
-# on:
-#   # Triggers the workflow on push or pull request events but only for the "main" branch
-#   pull_request:
-#     branches: [ "main" ]
-
 on:
-  workflow_dispatch:
+  # Triggers the workflow on push or pull request events but only for the "main" branch
+  pull_request:
+    branches: [ "main" ]
 
 # Define environment parameters
 env:

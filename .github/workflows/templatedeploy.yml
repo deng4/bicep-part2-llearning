@@ -1,13 +1,10 @@
 # Test the workflow
 name: 03-templated-deploy-with-qa
 
-# on:
-#   # Triggers the workflow on push or pull request events but only for the "main" branch
-#   pull_request:
-#     branches: [ "main" ]
-
 on:
-  workflow_dispatch:
+  # Triggers the workflow on push or pull request events but only for the "main" branch
+  pull_request:
+    branches: [ "main" ]
 
 # Define environment parameters
 env:
