@@ -1,12 +1,9 @@
-# Run the test cycle
 name: 07-deploy-with-QA-checks
 
 on:
-  # Triggers the workflow on push or pull request events but only for the "main" branch
   pull_request:
     branches: [ "main" ]
 
-# Define environment parameters
 env:
   ENVIRONMENT_TYPE: Test
   REGION: eastus2
@@ -14,16 +11,33 @@ env:
 jobs:
   lint:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+      actions: read
     steps:
       - uses: actions/checkout@v6
 
+      - name: Install Bicep CLI
+        run: az bicep install
+
       - name: Lint Bicep (SARIF)
-        run: az bicep lint --file chapter-1/subscription-scope.bicep
+        id: bicep_lint
+        run: |
+          az bicep lint --file chapter-1/subscription-scope.bicep --diagnostics-format sarif > bicep.sarif
         continue-on-error: true
+
       - name: Upload SARIF
-        uses: github/codeql-action/upload-sarif@v3
+        if: always() && hashFiles('bicep.sarif') != ''
+        uses: github/codeql-action/upload-sarif@v4
         with:
           sarif_file: bicep.sarif
+          category: bicep
+
+      - name: Fail if Bicep lint failed
+        if: steps.bicep_lint.outcome == 'failure'
+        run: exit 1
+
       - name: Run PSRule Analysis
         uses: microsoft/ps-rule@v2
         with:
@@ -34,6 +48,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+
       - name: Checkov Bicep Scan
         uses: bridgecrewio/checkov-action@v12
-        continue-on-error: true
+        with:
+          directory: chapter-1/
+          framework: bicep
