@@ -24,6 +24,12 @@ jobs:
         run: |
           az bicep lint --file ${{ env.MAIN_DEPLOYMENT_LOCATION }} --diagnostics-format sarif > bicep.sarif
         continue-on-error: true
+      - name: Upload SARIF
+        if: always() && hashFiles('bicep.sarif') != ''
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: bicep.sarif
+          category: bicep
 
   validate:
     runs-on: ubuntu-latest
