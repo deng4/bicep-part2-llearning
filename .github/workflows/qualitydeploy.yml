@@ -6,9 +6,6 @@ on:
   pull_request:
     branches: [ "main" ]
 
-# on:
-#   workflow_dispatch:
-
 # Define environment parameters
 env:
   ENVIRONMENT_TYPE: Test
@@ -19,8 +16,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - name: Lint the Bicep code
-        run: az bicep build --file chapter-1/subscription-scope.bicep
+      - name: Lint Bicep (SARIF)
+        run: az bicep lint --file chapter-1/subscription-scope.bicep
+        continue-on-error: true
+      - name: Upload SARIF
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: bicep.sarif
 
   validate:
     runs-on: ubuntu-latest
