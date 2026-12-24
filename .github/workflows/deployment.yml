@@ -1,4 +1,4 @@
-# A basic workflow to help you get started with Actions - new run
+# A basic workflow to help you get started with Actions - new run in DEV
 name: 01-deploy-to-subscription
 
 # Controls when the workflow will run
