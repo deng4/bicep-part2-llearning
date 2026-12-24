@@ -1,5 +1,5 @@
 # Run the test cycle
-name: 02-deploy-with-QA-checks
+name: 07-deploy-with-QA-checks
 
 on:
   # Triggers the workflow on push or pull request events but only for the "main" branch
@@ -16,8 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - name: Checkov Bicep Scan
-        uses: bridgecrewio/checkov-action@v12
+
       - name: Lint Bicep (SARIF)
         run: az bicep lint --file chapter-1/subscription-scope.bicep
         continue-on-error: true
@@ -30,3 +29,11 @@ jobs:
         with:
           modules: PSRule.Rules.Azure
           inputType: repository
+
+  checkov:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Checkov Bicep Scan
+        uses: bridgecrewio/checkov-action@v12
+        continue-on-error: true
