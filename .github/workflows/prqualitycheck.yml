@@ -29,6 +29,11 @@ jobs:
           az bicep lint --file chapter-1/subscription-scope.bicep --diagnostics-format sarif > bicep.sarif
         continue-on-error: true
 
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SARIF-report
+          path: bicep.sarif
+
       - name: Upload SARIF
         if: always() && hashFiles('bicep.sarif') != ''
         uses: github/codeql-action/upload-sarif@v4
