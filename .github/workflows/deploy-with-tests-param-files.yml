@@ -50,6 +50,7 @@ jobs:
     needs: [lint, validate]
     outputs:
       appServiceAppHostName: ${{ steps.deploy.outputs.appServiceAppHostName }}
+      resourceGroupName: ${{ steps.deploy.outputs.resourceGroupName }}
     steps:
       - uses: actions/checkout@v6
       - name: Sign in to Azure
@@ -83,3 +84,11 @@ jobs:
           Invoke-Pester `
             -Container $container `
             -CI
+
+  destroy:
+    runs-on: ubuntu-latest
+    needs: deploy
+    steps:
+      - uses: actions/checkout@v6
+      - name: Destroy the infrastructure
+        run: az group delete --name ${{ needs.deploy.outputs.resourceGroupName }} --yes --no-wait

@@ -112,3 +112,4 @@ module networkService '../chapter-4/modules/vnet.bicep' = {
 }
 
 output appServiceAppHostName string = appServices.outputs.webAppHostTest
+output resourceGroupName string = kinetecoResourceGroup.name
